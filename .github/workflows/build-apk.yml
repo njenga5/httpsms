@@ -10,6 +10,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Check Firebase config
+        run: jq -e '.project_info and .client' android/app/google-services.json > /dev/null && echo "Config looks OK"
       - name: Add Firebase config
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
